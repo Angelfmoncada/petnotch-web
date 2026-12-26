@@ -10,8 +10,8 @@ export const places: Record<Lang, Record<Os, { path: string; share: string }>> =
 };
 
 const apps = {
-  mac: { names: { en: 'PetNotch', es: 'PetNotch' }, system: 'macOS 26 or later', by: { name: 'Tinoco06', url: links.tinoco } },
-  windows: { names: { en: 'PetNotch for Windows', es: 'PetNotch para Windows' }, system: 'Windows 11', by: { name: 'Angelfmoncada', url: links.angel } },
+  mac: { names: { en: 'PetNotch', es: 'PetNotch' }, system: 'macOS 26 or later', by: { name: 'Tinoco06', url: links.tinoco }, download: links.repo },
+  windows: { names: { en: 'PetNotch for Windows', es: 'PetNotch para Windows' }, system: 'Windows 11', by: { name: 'Angelfmoncada', url: links.angel }, download: links.setup },
 } as const;
 
 type Item = { q: string; a: string; link?: { text: string; to: string } };
@@ -19,11 +19,11 @@ const answer = ({ a, link }: Item) => (link ? `${a} ${link.text}.` : a);
 
 /** Datos en el formato de schema.org. */
 export function data(lang: Lang, os: Os, site: URL) {
-  const t = texts[lang][os], at = (path: string) => new URL(path, site).href, { path, share } = places[lang][os], page = at(path), { names, system, by } = apps[os];
+  const t = texts[lang][os], at = (path: string) => new URL(path, site).href, { path, share } = places[lang][os], page = at(path), { names, system, by, download } = apps[os];
   const app = {
     '@type': 'SoftwareApplication', '@id': `${page}#app`, name: names[lang], url: page, description: t.description, image: at(share), inLanguage: langs,
     applicationCategory: 'DesktopEnhancementApplication', operatingSystem: system, softwareRequirements: t.install.needs, isAccessibleForFree: true, license: links.license,
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, author: { '@type': 'Person', ...by }, downloadUrl: links.repo, sameAs: [links.repo],
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, author: { '@type': 'Person', ...by }, downloadUrl: download, sameAs: [links.repo],
   };
   const questions = {
     '@type': 'FAQPage', '@id': `${page}#questions`, inLanguage: lang,
@@ -38,13 +38,14 @@ export function data(lang: Lang, os: Os, site: URL) {
 export function plain(site: URL) {
   const at = (path: string) => new URL(path, site).href, { mac, windows, shared } = texts.en;
   const list = (items: readonly Item[]) => items.map((item) => `### ${item.q}\n\n${item.a}${item.link ? ` [${item.link.text}](${new URL(item.link.to, site).href}).` : ''}`).join('\n\n');
-  const steps = (items: readonly { text: string; code?: string }[]) => items.map(({ text, code }, i) => `${i + 1}. ${text}${code ? `\n   \`${code}\`` : ''}`).join('\n');
+  type Step = { text: string; code?: string; to?: string; link?: Item['link'] };
+  const steps = (items: readonly Step[]) => items.map(({ text, code, to, link }, i) => `${i + 1}. ${text}${to ? ` [${code}](${to})` : code ? `\n   \`${code}\`` : ''}${link ? ` [${link.text}](${link.to}).` : ''}`).join('\n');
   const pets = [homes.mac.lives, ...homes.mac.plays].map((id) => `- ${id[0].toUpperCase()}${id.slice(1)}: ${shared.lines[id]}`).join('\n');
   return `# PetNotch
 
 > ${mac.description}
 
-Two apps with the same idea and the same five pets, in English and Spanish. The one for Mac is out. The one for Windows is still being tested.
+Two apps with the same idea and the same five pets, in English and Spanish: one for Mac and one for Windows.
 
 - [PetNotch for Mac](${at(places.en.mac.path)}): the page, with a notch that works
 - [PetNotch for Windows](${at(places.en.windows.path)}): the page, with an island that works
@@ -77,9 +78,15 @@ ${steps(mac.install.steps)}
 
 ${list(mac.questions.items)}
 
-## Questions about the Windows version
+## Install it on Windows
 
 ${windows.description}
+
+${windows.install.needs}
+
+${steps(windows.install.steps)}
+
+## Questions about the Windows version
 
 ${list(windows.questions.items)}
 `;

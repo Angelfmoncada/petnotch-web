@@ -6,14 +6,15 @@ Guía para quien la termine, sea una persona o un agente. La web tiene dos pági
 
 1. [Cambiar las cuatro capturas del panel](#4-las-capturas) por otras sin mascota y a más resolución. Lo hace quien tenga Windows.
 2. [Que el panel sea de verdad](#6-el-panel-vivo), y no una captura. Opcional.
-3. [Lo que cambia cuando salga la 0.1.0](#7-el-día-que-salga-la-010).
+
+Con cada versión de la app cambia una línea: [cuál y cuándo](#7-cuando-salga-otra-versión).
 
 ## 1. Reglas
 
 Además de las de [CLAUDE.md](../CLAUDE.md), que valen para las dos páginas:
 
 - **Solo se enseña lo que la app de Windows hace hoy.** La sección 3 dice qué. Si dudas, manda el código de `windows/` en el repositorio de la app, luego sus documentos y luego esta guía.
-- **No está publicada.** Hasta que lo esté, nada de botones de descarga ni de fechas.
+- **El botón descarga una versión que ya está publicada:** la de `version`, en `src/texts/links.ts`. De lo que no ha salido, ni botones ni fechas.
 - **La isla no imita a la de Apple.** Tiene su forma, sus colores y su línea. En Windows no hay notch, y la página no dice que lo haya. Solo el título para buscadores dice "notch-style island", porque así lo busca la gente: lo decidió el usuario el 2026-12-25.
 - **No cambies la de Mac al tocar esta.** Lo que es solo de Windows está en `Island.astro`, `Line.astro`, `Computer.astro`, `lib/island.ts`, `scenes/line.ts`, `scenes/computer.ts` y `texts/*/windows.ts`. El resto lo usan las dos: si lo cambias, mira ambas.
 - **Lo que cambies en un idioma, cámbialo en el otro.** El inglés está en `src/texts/en` y el español en `src/texts/es`. Una prueba falla si algo se queda sin traducir.
@@ -56,6 +57,7 @@ En un ordenador con Windows, `/` te lleva sola a `/windows/`. Para ver la de Mac
 | Solo usa internet para buscar una versión nueva, y solo si se lo piden | `docs/PRIVACY.md` |
 | En concentración pasan la batería baja, un temporizador que acaba y los recordatorios | `IslandCoordinator.cs`: prioridad `High` o más |
 | Windows 11 de 64 bits. En Windows 10 22H2 "debería", sin probar | `docs/DEVELOPMENT_STATUS.md` |
+| Se instala con abrir el instalador: no pregunta nada ni pide permisos de administrador. Windows avisa, porque no está firmado | `installer/PetNotch.iss`, `docs/TROUBLESHOOTING.md` |
 
 **No se puede,** porque no lo hace:
 
@@ -163,8 +165,8 @@ Está arriba en toda la página. Copia los estados de `IslandStateMachine.cs` y 
 - Nori vive en la isla. Juegan Milo, Coco, Pipo y Tango, de pie en la barra de tareas.
 - El fondo es del color de Nori, y la barra, del de su barriga. La de Mac lleva los de Milo: así no se confunden.
 - **Al cargar,** en unos 2,5 s: la isla crece desde un punto, suben las palabras del título, las cuatro llegan corriendo y a Nori se le cae la pelota, que rebota en el título. No se repite al venir de la otra página.
+- ***Install PetNotch* descarga el instalador,** sin pasar por los pasos: lo pidió Angelfmoncada el 2026-12-26. Debajo se lee entonces que Windows avisará y qué elegir. En un teléfono, en una Mac o sin JavaScript lleva a los pasos. El botón del final hace lo mismo.
 - **Al pulsar *Mac* o *Windows*** no se ve cambiar de página: la isla se estira hasta ser el notch y la barra de tareas se encoge hasta ser el Dock, rueda la palabra que cambia, la pastilla del botón se desliza, y Nori y Milo vuelan cada uno a su sitio.
-- El botón dice *Get it early* y no *Install*, porque no hay instalador.
 
 ### This one works (`Try.astro`)
 
@@ -207,7 +209,7 @@ Está arriba en toda la página. Copia los estados de `IslandStateMachine.cs` y 
 ### It keeps to itself, Install y Questions
 
 - Las cifras y las promesas salen de la tabla de la sección 3. Si allí cambia algo, aquí también.
-- Instalar son los cuatro pasos de `windows/docs/ONBOARDING.md`. Compruébalos en un ordenador limpio antes de publicar.
+- Instalar son tres pasos: descargar, abrir y mirar arriba. **El segundo dice que Windows avisará,** porque el instalador no está firmado. No lo escondas: quien no se lo espera, se va. El día que lo esté, se quita de ahí, de `hero.next` y de las preguntas.
 
 ## 6. El panel vivo
 
@@ -247,15 +249,13 @@ Las cuentas ya están resueltas en `lib/counts.ts`, y cómo se usan, en `lib/not
 
 **Está bien si** cada página, al lado de su captura, no se distingue a un metro; se maneja entera con el teclado; y sigue habiendo 60 fotogramas por segundo al abrir.
 
-## 7. El día que salga la 0.1.0
+## 7. Cuando salga otra versión
 
-En `src/texts/en/windows.ts`, y lo mismo en `src/texts/es/windows.ts`:
+1. Que esté ya en [Releases](https://github.com/Tinoco06/PetNotch/releases?q=windows&expanded=true). Si la web va por delante, el botón no lleva a nada.
+2. Cambia `version` en `src/texts/links.ts`. De ahí salen el botón, la copia portátil y el número que se lee.
+3. En la página ya publicada, pulsa *Install PetNotch* y mira que baje.
 
-- [ ] `hero.install`: "Install PetNotch". `hero.needs`: quitar "and still being tested".
-- [ ] `install.title`: "Install it in about a minute". Los pasos, a tres: descargar `PetNotch-Setup-x64.exe` de [Releases](https://github.com/Tinoco06/PetNotch/releases?q=windows&expanded=true), abrirlo, y "Look up. It’s already there."
-- [ ] **Decir que Windows avisará,** porque el instalador no está firmado, y enlazar a [cómo comprobarlo](https://github.com/Tinoco06/PetNotch/blob/main/windows/docs/TROUBLESHOOTING.md#windows-says-that-it-protected-your-pc). No lo escondas: quien no se lo espera, se va.
-- [ ] `questions`: quitar "When will there be a download?" y cambiar cómo se quita: desde **Installed apps**, en los ajustes de Windows.
-- [ ] Preguntar a Tinoco06 si cambia también la pregunta sobre Windows de `src/texts/en/mac.ts` y `es/mac.ts`, que dice "It isn’t out yet".
+**Falta preguntar a Tinoco06** si cambia la pregunta sobre Windows de `src/texts/en/mac.ts` y `es/mac.ts`, que todavía dice "It isn’t out yet".
 
 ## 8. Antes de darla por buena
 

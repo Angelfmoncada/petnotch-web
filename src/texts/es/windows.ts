@@ -1,6 +1,6 @@
 import type { windows as english } from '../en/windows.ts';
 import type { Like } from '../like.ts';
-import { links, pages } from '../links.ts';
+import { links, pages, version } from '../links.ts';
 
 /** La página de Windows, en español. Las palabras de la app, las de `Strings.es.resx`. */
 export const windows: Like<typeof english> = {
@@ -10,9 +10,10 @@ export const windows: Like<typeof english> = {
   hero: {
     title: 'Tu escritorio ya tiene mascota',
     text: ['Música, volumen, temporizadores y recordatorios en una isla en lo alto de tu pantalla.', 'Y alguien que vive en ella.'],
-    install: 'Consíguela antes',
+    install: 'Instalar PetNotch',
+    next: 'El instalador ya está bajando. Ábrelo: Windows te va a avisar, porque todavía no está firmado. Elige “Más información” y luego “Ejecutar de todas formas”.',
     more: 'Pruébala aquí',
-    needs: 'Gratis y de código abierto. Para Windows 11, y todavía en pruebas.',
+    needs: 'Gratis y de código abierto. Para Windows 11.',
     scene: 'Milo, Coco, Pipo y Tango juegan con una pelota. Nori los mira desde la isla.',
   },
   try: {
@@ -72,31 +73,29 @@ export const windows: Like<typeof english> = {
     ],
   },
   install: {
-    title: 'Aún no ha salido, pero la puedes compilar',
-    text: 'La versión 0.1.0 está escrita y en pruebas. Mientras no haya descarga, la compila tu propia computadora.',
+    title: 'Se instala en más o menos un minuto',
+    text: `La versión ${version} se instala sola: no pregunta nada ni pide permisos de administrador.`,
     steps: [
-      { text: 'Abre PowerShell y trae el código. Necesitas Git.', code: `git clone ${links.repo}.git; cd PetNotch\\windows` },
-      { text: 'Prepárala. Si no tienes el SDK de .NET 10, esto lo añade, solo para tu usuario.', code: 'scripts\\setup.ps1 -InstallSdk' },
-      { text: 'Compílala y ábrela.', code: 'scripts\\run.ps1' },
+      { text: 'Descarga el instalador.', code: 'PetNotch-Setup-x64.exe', to: links.setup, get: 'Descargar' },
+      { text: 'Ábrelo. Windows te va a avisar, porque todavía no está firmado: elige “Más información” y luego “Ejecutar de todas formas”.', link: { text: 'Cómo comprobar que es nuestro', to: links.warning } },
       { text: 'Mira arriba. Ya está ahí.' },
     ],
-    copy: 'Copiar', copied: 'Copiado',
     needs: 'Necesitas Windows 11 de 64 bits.',
-    notes: [{ text: '¿PowerShell no te deja? Aquí está la guía.', to: links.build }, { text: '¿Usas una Mac? Esa versión ya salió.', to: pages.es.mac }],
+    notes: [{ text: '¿Prefieres no instalarla? Hay una copia portátil.', to: links.release }, { text: 'O compílala tú.', to: links.build }, { text: '¿Usas una Mac? Conoce el notch.', to: pages.es.mac }],
   },
   questions: {
     title: 'Preguntas',
     items: [
-      { q: '¿Qué es PetNotch para Windows?', a: 'Una app gratis y de código abierto para Windows 11: una isla pequeña en lo alto de la pantalla con música, volumen, temporizadores y recordatorios, y una mascota pixel art que vive en ella. La hace Angelfmoncada, y todavía está en pruebas.' },
+      { q: '¿Qué es PetNotch para Windows?', a: 'Una app gratis y de código abierto para Windows 11: una isla pequeña en lo alto de la pantalla con música, volumen, temporizadores y recordatorios, y una mascota pixel art que vive en ella. La hace Angelfmoncada.' },
       { q: '¿Funciona en mi computadora?', a: 'En Windows 11 de 64 bits. En Windows 10 22H2 también debería, pero todavía no lo ha probado nadie, y para ARM no hay nada. Hasta ahora solo se ha usado en una computadora de escritorio, así que si en la tuya ves algo raro,', link: { text: 'cuéntanos', to: links.issues } },
       { q: '¿Es gratis?', a: 'Sí. Es de código abierto, con licencia MIT, y las mascotas también.' },
-      { q: '¿Cuándo se podrá descargar?', a: 'No hay fecha: se hace en ratos libres. Falta probarla en laptops, con varios monitores y en Windows 10.', link: { text: 'Puedes ayudar con eso', to: links.checklist } },
+      { q: '¿Por qué me avisa Windows?', a: 'Porque el instalador todavía no está firmado y lo ha descargado poca gente. Tu navegador también puede preguntarte si quieres conservarlo. Si no te sale el botón “Ejecutar de todas formas”, es que el Control Inteligente de Aplicaciones o tu organización solo dejan pasar apps firmadas, y ahí PetNotch todavía no puede abrirse.', link: { text: 'Así compruebas que el archivo es nuestro', to: links.warning } },
       { q: '¿Hará más lenta mi computadora?', a: 'En reposo usa menos del 0.1 % del procesador y unos 40 MB de memoria. Mientras nada se mueve, no se dibuja nada.', link: { text: 'Aquí están las medidas', to: links.measures } },
       { q: '¿Qué puede ver?', a: 'El volumen, la canción que suena, la batería, el nombre de tu red y tus dispositivos Bluetooth. Nada de eso sale de tu computadora.' },
       { q: '¿Va a estorbar?', a: 'Nunca te quita el foco de lo que estás haciendo, y se esconde cuando hay algo a pantalla completa. Puedes cambiar su tamaño y su lugar, o pasarla a otro monitor.' },
       { q: '¿Es igual que la de Mac?', a: 'La misma idea y las mismas cinco mascotas, pero son dos apps distintas. Esta flota, y además muestra el volumen, tus dispositivos y cómo va tu computadora. La de Mac vive alrededor de la cámara, graba la pantalla y te avisa cuando termina una tarea.', link: { text: 'Échale un vistazo', to: pages.es.mac } },
       { q: '¿Puedo dibujar mi propia mascota?', a: 'Sí, y sin programar: una carpeta con sus dibujos y un archivo pequeño que los describe. El formato es el mismo que en Mac.', link: { text: 'Aquí te explicamos cómo', to: links.petPacks } },
-      { q: '¿Cómo la quito?', a: 'Haz clic derecho en la isla, elige Salir y borra la carpeta que descargaste. Sus ajustes también están ahí.' },
+      { q: '¿Cómo la quito?', a: 'En la configuración de Windows, en Aplicaciones instaladas. Te pregunta si quieres borrar también tus ajustes. La copia portátil se quita borrando su carpeta.' },
     ],
   },
   footer: { scene: 'Las mascotas que no están en la isla, dormidas en el suelo.' },

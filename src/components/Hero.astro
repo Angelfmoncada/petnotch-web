@@ -5,6 +5,8 @@ import { texts, type Place } from '../texts';
 
 const { lang, os } = Astro.props as Place;
 const t = texts[lang][os].hero;
+// El botón lleva a los pasos. Desde Windows descarga, y debajo se lee lo que toca después: scenes/install.ts.
+const next = 'next' in t ? t.next : undefined;
 ---
 
 <section class="hero">
@@ -13,10 +15,10 @@ const t = texts[lang][os].hero;
     <h1><Words text={t.title} name="title" /></h1>
     <p class="text">{t.text.map((line) => <span>{line} </span>)}</p>
     <p class="go">
-      <a class="button" href="#install">{t.install}</a>
+      <a class="button" href="#install" data-next={next}>{t.install}</a>
       <a class="more" href="#demo">{t.more}</a>
     </p>
-    <p class="needs">{t.needs}</p>
+    <p class="needs" role={next ? 'status' : undefined}>{t.needs}</p>
   </div>
   <!-- Aquí juegan las mascotas. Son de la sección siguiente, porque su borde es el suelo: ver Try.astro. -->
 </section>
@@ -41,6 +43,9 @@ const t = texts[lang][os].hero;
   /* En un teléfono pequeño, los dos en la misma fila. */
   @media (max-width: 380px) { .go { column-gap: 18px; } .go .button { padding-inline: 21px; } }
   .needs { margin-top: clamp(12px, 1.8svh, 24px); font-size: 15px; opacity: 0.9; view-transition-name: needs; }
+  .needs[role] { max-width: 40em; margin-inline: auto; text-wrap: balance; }
+  /* Al descargar pasa a dos líneas. La segunda cuelga: así el título no da un salto. */
+  @media (min-width: 640px) { .needs[role] { height: 1lh; } }
   .text { view-transition-name: text; }
   .go { view-transition-name: go; }
   h1, .text, .go, .needs { view-transition-class: said; }

@@ -5,7 +5,9 @@ import Words from './Words.astro';
 import { homes, links, texts, type Place } from '../texts';
 
 const { lang, os } = Astro.props as Place;
-const t = texts[lang].shared.footer;
+const t = texts[lang].shared.footer, { hero, footer } = texts[lang][os];
+// El mismo botón que en Hero.astro.
+const next = 'next' in hero ? hero.next : undefined;
 // Una estrella es un píxel. Posiciones en tanto por ciento.
 const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 27], [82, 11], [88, 44], [95, 22]];
 ---
@@ -14,9 +16,10 @@ const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 2
   <div class="night">
     {stars.map(([x, y], i) => <i style={`left:${x}%;top:${y}%;--n:${(i * 7) % 10}`}></i>)}
     <p class="bye words"><Words text={t.night} /></p>
-    <p class="go"><a class="button" href="#install">{texts[lang][os].hero.install}</a></p>
+    <p class="go"><a class="button" href="#install" data-next={next}>{hero.install}</a></p>
+    {next && <p class="needs" role="status"></p>}
     <!-- Las mismas del principio, en su mismo sitio. -->
-    <div class="beds" role="img" aria-label={texts[lang][os].footer.scene}>
+    <div class="beds" role="img" aria-label={footer.scene}>
       {homes[os].plays.map((id) => <Sprite pet={id} clip="sleep" frame={2} />)}
       <Ball />
     </div>
@@ -35,6 +38,8 @@ const stars = [[6, 24], [13, 50], [19, 13], [25, 36], [33, 17], [64, 12], [76, 2
   .bye { font-size: clamp(3.4rem, 1.4rem + 8vw, 8.4rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
   .go { margin-top: clamp(26px, 4.4svh, 42px); font-size: 17px; font-weight: 600; }
   .button { background: var(--white); color: var(--ink); }
+  /* Vacío hasta que se descarga. Sin alto, para que nada se mueva al llenarse. */
+  .needs { height: 0; max-width: 40em; margin-inline: auto; translate: 0 16px; font-size: 15px; text-wrap: balance; }
   .beds { position: absolute; inset: auto 0 0; height: calc(22 * var(--px)); }
   .beds > :global(*) { position: absolute; bottom: 0; translate: -50% 0; }
   .beds > :global(:nth-child(1)) { left: 13%; }

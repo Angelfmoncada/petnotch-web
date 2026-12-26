@@ -1,4 +1,4 @@
-import { links, pages } from '../links.ts';
+import { links, pages, version } from '../links.ts';
 
 /** La página de Windows. Los datos salen de los documentos de `windows/`: si allí cambian, aquí también. */
 export const windows = {
@@ -9,9 +9,11 @@ export const windows = {
   hero: {
     title: 'Your desktop has a pet now',
     text: ['Music, volume, timers and reminders on an island at the top of your screen.', 'And someone who lives in it.'],
-    install: 'Get it early',
+    install: 'Install PetNotch',
+    /** Lo que se lee al pulsarlo, mientras baja. */
+    next: 'The installer is on its way. Open it: Windows will warn you, because it isn’t signed yet. Choose “More info”, and then “Run anyway”.',
     more: 'Try it here',
-    needs: 'Free and open source. For Windows 11, and still being tested.',
+    needs: 'Free and open source. For Windows 11.',
     scene: 'Milo, Coco, Pipo and Tango playing with a ball. Nori watches from the island.',
   },
   try: {
@@ -71,31 +73,30 @@ export const windows = {
     ],
   },
   install: {
-    title: 'It isn’t out yet, but you can build it',
-    text: 'Version 0.1.0 is written and being tested. Until there’s a download, your own computer builds it.',
+    title: 'Install it in about a minute',
+    text: `Version ${version} installs itself: no questions, and no administrator rights.`,
+    /** Lo que lleva `to` se descarga; lo demás se copia. */
     steps: [
-      { text: 'Open PowerShell and get the code. You need Git.', code: `git clone ${links.repo}.git; cd PetNotch\\windows` },
-      { text: 'Get ready. If you don’t have the .NET 10 SDK, this adds it, only for your user.', code: 'scripts\\setup.ps1 -InstallSdk' },
-      { text: 'Build it and open it.', code: 'scripts\\run.ps1' },
+      { text: 'Download the installer.', code: 'PetNotch-Setup-x64.exe', to: links.setup, get: 'Download' },
+      { text: 'Open it. Windows will warn you, because it isn’t signed yet: choose “More info”, and then “Run anyway”.', link: { text: 'How to check that it’s ours', to: links.warning } },
       { text: 'Look up. It’s already there.' },
     ],
-    copy: 'Copy', copied: 'Copied',
     needs: 'You need Windows 11, 64-bit.',
-    notes: [{ text: 'Is PowerShell stopping you? Here’s the guide.', to: links.build }, { text: 'On a Mac? That version is out.', to: pages.en.mac }],
+    notes: [{ text: 'Rather not install it? There’s a portable copy.', to: links.release }, { text: 'Or build it yourself.', to: links.build }, { text: 'On a Mac? Meet the notch.', to: pages.en.mac }],
   },
   questions: {
     title: 'Questions',
     items: [
-      { q: 'What is PetNotch for Windows?', a: 'A free, open source app for Windows 11: a small island at the top of the screen with music, volume, timers and reminders, and a pixel art pet that lives in it. Angelfmoncada makes it, and it’s still being tested.' },
+      { q: 'What is PetNotch for Windows?', a: 'A free, open source app for Windows 11: a small island at the top of the screen with music, volume, timers and reminders, and a pixel art pet that lives in it. Angelfmoncada makes it.' },
       { q: 'Will it work on my computer?', a: 'On Windows 11, 64-bit. Windows 10 22H2 should work too, but nobody has tried it yet, and there’s nothing for ARM. So far it has only been used on one desktop computer, so if something looks off on yours,', link: { text: 'tell us', to: links.issues } },
       { q: 'Is it free?', a: 'Yes. It’s open source under the MIT license, pets included.' },
-      { q: 'When will there be a download?', a: 'There’s no date: it’s made in free time. What’s missing is trying it on laptops, with several monitors and on Windows 10.', link: { text: 'You can help with that', to: links.checklist } },
+      { q: 'Why does Windows warn me?', a: 'Because the installer isn’t signed yet, and few people have downloaded it. Your browser may ask whether to keep it, too. If you don’t get a “Run anyway” button, Smart App Control or your organization only lets signed apps in, and PetNotch can’t run there yet.', link: { text: 'Here’s how to check that the file is ours', to: links.warning } },
       { q: 'Will it slow my computer down?', a: 'At rest it takes under 0.1% of the processor and about 40 MB of memory. While nothing moves, nothing is drawn.', link: { text: 'Here are the measurements', to: links.measures } },
       { q: 'What can it see?', a: 'The volume, the song that’s playing, the battery, the name of your network and your Bluetooth devices. None of that leaves your computer.' },
       { q: 'Will it get in the way?', a: 'It never takes the focus from what you’re doing, and it hides when something is in full screen. You can change its size and place, or move it to another monitor.' },
       { q: 'Is it the same as the one for Mac?', a: 'Same idea and same five pets, but two different apps. This one floats, and also shows the volume, your devices and how your computer is doing. The one for Mac lives around the camera, records the screen and tells you when a task ends.', link: { text: 'Have a look', to: pages.en.mac } },
       { q: 'Can I draw my own pet?', a: 'Yes, and it takes no code: a folder with its pictures and a small file that describes them. The format is the same as on a Mac.', link: { text: 'Here’s how', to: links.petPacks } },
-      { q: 'How do I remove it?', a: 'Right-click the island, choose Exit, and delete the folder you downloaded. Its settings are in there too.' },
+      { q: 'How do I remove it?', a: 'In the settings of Windows, under Installed apps. It asks whether to delete your settings, too. A portable copy goes away with its folder.' },
     ],
   },
   footer: { scene: 'The pets that aren’t on the island, asleep on the floor.' },
